@@ -19,20 +19,23 @@ O **RaizFinance** é uma aplicação web moderna de gestão financeira pessoal d
 * **Shadcn/ui (Base)** — Componentes de interface acessíveis e customizáveis.
 
 ### 🐘 Backend & Banco de Dados (API & Persistência)
-* **PHP Puro (API RESTful)** — Lógica de servidor para processamento de requisições.
-* **PDO (PHP Data Objects)** — Camada de abstração segura para conexão com o banco de dados.
-* **MySQL** — Banco de dados relacional para armazenamento seguro e definitivo.
-* **XAMPP / Apache** — Servidor local para execução do ambiente PHP.
+* **Laravel (PHP 8.2)** — API RESTful estruturada em contêiner Docker (`app`).
+* **Eloquent ORM / PDO** — Camada de abstração e persistência relacional.
+* **MySQL 8.0** — Banco de dados relacional em contêiner Docker (`db`, porta `3011:3306`, volume `db_data`).
+* **Docker Compose** — Orquestração unificada de `db`, `app` e `web` na rede `raiz_network`.
 
 ---
 
 ## 🗂️ Estrutura de Pastas do Projeto
 
 ```text
-Finance/
-├── frontend/ (ou raiz do projeto React)
+finance/
+├── CLAUDE.md                 # Especificação viva do projeto
+├── docker-compose.yml        # Orquestração (db, app, web)
+├── Raiz-finance/             # Frontend React + TypeScript + Vite
 │   ├── src/
 │   │   ├── components/       # Componentes globais (ex: Sidebar.tsx)
+│   │   ├── lib/              # Utilitários compartilhados
 │   │   ├── modules/          # Módulos isolados (ex: LoginPage.tsx)
 │   │   ├── pages/            # Páginas do sistema (Dashboard, Receipts, Debts)
 │   │   ├── routes/           # Configuração de rotas
@@ -41,17 +44,21 @@ Finance/
 │   ├── package.json
 │   └── vite.config.ts
 │
-└── Finance-back/ (API PHP & Banco de Dados) - EM BREVE
-    
+└── finance-back/             # Backend API Laravel (PHP 8.2)
 ```
 
 ---
 
 ## 🚀 Como Inicializar o Sistema
 
+### 1. Via Docker Compose (Recomendado — na raiz `finance/`)
+```bash
+docker compose up -d --build
+```
+O frontend ficará disponível em `http://localhost:5173`.
 
-### 1. Configurando e Rodando o Frontend (React)
-1. Abra o terminal na pasta do projeto frontend.
+### 2. Configurando e Rodando o Frontend localmente (React)
+1. Abra o terminal na pasta `Raiz-finance/`.
 2. Instale as dependências necessárias:
    ```bash
    npm install
